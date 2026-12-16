@@ -1,26 +1,21 @@
-# Product Scraper to CSV
+# product-scraper-csv
 
-A clean, reusable Python scraper (sync + async versions) that extracts public product listings
-(title, price, rating, URL), handles pagination, removes duplicates and
-delivers a ready-to-use CSV.
+Scrapes product listings (title, price, rating, link) and saves them to CSV.
+Pagination + duplicate removal included.
 
-## What it shows
-- Pagination handling across catalogue pages
-- Duplicate removal by product URL
-- Polite crawling: custom user-agent, 1s delay between pages
-- Clean CSV output with clear column headers
+Two versions:
+- `scraper.py` — normal requests version
+- `async_scraper.py` — asyncio + aiohttp, fetches pages together
 
-## Run it
+## Run
+
 ```bash
 pip install -r requirements.txt
-python scraper.py          # sync version
-python async_scraper.py    # async version: asyncio + aiohttp, semaphore-limited concurrency, retry with backoff
+python scraper.py
+python async_scraper.py
 ```
-Output: `products.csv` (sample included in `sample_output.csv`).
 
-## For client work
-Point the scraper at an agreed public category page, adjust selectors,
-and add fields (SKU, stock, image URL) as needed. Scheduled reruns and
-Google Sheets delivery are available in my monitoring projects.
+Tested on books.toscrape.com (practice site). 3 pages = 60 products.
+Sample output is in `sample_output.csv`.
 
-Public data only. No login, paywall or CAPTCHA bypass.
+To use on another site, change `BASE_URL` and the selectors in `get_products()`.
