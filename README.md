@@ -1,6 +1,6 @@
 # Product Scraper to CSV
 
-A clean, reusable Python scraper that extracts public product listings
+A clean, reusable Python scraper (sync + async versions) that extracts public product listings
 (title, price, rating, URL), handles pagination, removes duplicates and
 delivers a ready-to-use CSV.
 
@@ -13,7 +13,8 @@ delivers a ready-to-use CSV.
 ## Run it
 ```bash
 pip install -r requirements.txt
-python scraper.py
+python scraper.py          # sync version
+python async_scraper.py    # async version: asyncio + aiohttp, semaphore-limited concurrency, retry with backoff
 ```
 Output: `products.csv` (sample included in `sample_output.csv`).
 
